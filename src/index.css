@@ -1,0 +1,389 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* EverPeakAI Design System - All colors, gradients, fonts, etc defined here */
+
+@layer base {
+  :root {
+    /* Brand Colors */
+    --background: 0 0% 100%; /* Pure White */
+    --foreground: 228 84% 4.9%;
+    
+    --primary: 267 100% 67%; /* Purple #A259FF */
+    --primary-foreground: 0 0% 100%;
+    
+    --secondary: 22 93% 53%; /* Orange #F97316 */
+    --secondary-foreground: 0 0% 100%;
+    
+    --accent: 199 89% 48%; /* Blue #0EA5E9 */
+    --accent-foreground: 0 0% 100%;
+    
+    --card: 0 0% 100%;
+    --card-foreground: 228 84% 4.9%;
+    
+    --popover: 0 0% 100%;
+    --popover-foreground: 228 84% 4.9%;
+    
+    --muted: 48 100% 95%;
+    --muted-foreground: 215.4 16.3% 46.9%;
+    
+    --border: 214.3 31.8% 91.4%;
+    --input: 0 0% 100%;
+    --ring: 267 100% 67%;
+    
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 100%;
+    
+    --radius: 0.75rem;
+    
+    /* Custom Design Tokens */
+    --navy: 228 84% 4.9%;
+    --teal: 180 84% 60%;
+    
+    /* Gradients */
+    --gradient-hero: linear-gradient(180deg, hsl(180 84% 70%), hsl(267 100% 67%));
+    --gradient-section: linear-gradient(180deg, hsl(180 84% 70%) 0%, hsl(267 100% 67%) 100%);
+    --gradient-card: linear-gradient(90deg, hsl(0 0% 100%) 0%, hsl(48 100% 98%) 100%);
+    
+    /* Shadows */
+    --shadow-soft: 0 4px 6px -1px hsl(228 84% 4.9% / 0.1), 0 2px 4px -1px hsl(228 84% 4.9% / 0.06);
+    --shadow-medium: 0 10px 15px -3px hsl(228 84% 4.9% / 0.1), 0 4px 6px -2px hsl(228 84% 4.9% / 0.05);
+    --shadow-large: 0 25px 50px -12px hsl(228 84% 4.9% / 0.25);
+    
+    /* Animations */
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-bounce: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    
+    /* Sidebar */
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+  
+  .dark {
+    --background: 228 84% 4.9%;
+    --foreground: 0 0% 100%;
+    --card: 228 84% 6%;
+    --card-foreground: 0 0% 100%;
+    --popover: 228 84% 6%;
+    --popover-foreground: 0 0% 100%;
+    --muted: 228 84% 10%;
+    --muted-foreground: 215 20.2% 65.1%;
+    --border: 228 84% 15%;
+    --input: 228 84% 15%;
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-['Inter',_sans-serif];
+    line-height: 1.5;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-['Poppins',_sans-serif] font-semibold;
+    line-height: 1.2;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-primary text-primary-foreground px-6 py-3 rounded-xl font-semibold;
+    @apply shadow-[var(--shadow-soft)] transition-all duration-300;
+    @apply hover:shadow-[var(--shadow-medium)] hover:-translate-y-0.5;
+  }
+  
+  .btn-secondary {
+    @apply bg-secondary text-secondary-foreground px-6 py-3 rounded-xl font-semibold;
+    @apply shadow-[var(--shadow-soft)] transition-all duration-300;
+    @apply hover:shadow-[var(--shadow-medium)] hover:-translate-y-0.5;
+  }
+  
+  .gradient-text {
+    background: var(--gradient-section);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  
+  .gradient-bg {
+    background: var(--gradient-section);
+  }
+  
+  .card-hover {
+    @apply transition-all duration-300 hover:shadow-[var(--shadow-medium)] hover:-translate-y-1;
+  }
+  
+  /* SVG Logo Styling for monochrome brand icons */
+  .filter-muted {
+    filter: brightness(0) saturate(100%) invert(54%) sepia(8%) saturate(292%) hue-rotate(202deg) brightness(96%) contrast(88%);
+  }
+
+  .filter-primary {
+    filter: brightness(0) saturate(100%) invert(47%) sepia(96%) saturate(1285%) hue-rotate(224deg) brightness(101%) contrast(101%);
+  }
+
+  .group:hover .group-hover\:filter-primary {
+    filter: brightness(0) saturate(100%) invert(47%) sepia(96%) saturate(1285%) hue-rotate(224deg) brightness(101%) contrast(101%);
+  }
+
+  /* Logo Slider Animation */
+  @keyframes slide-logos {
+    0% {
+      transform: translateX(0);
+    }
+    100% {
+      transform: translateX(-50%);
+    }
+  }
+
+  .animate-slide-logos {
+    animation: slide-logos 15s linear infinite;
+  }
+
+  .animate-slide-logos:hover {
+    animation-play-state: paused;
+  }
+
+  /* Breathing Glow Effect */
+  .pulse-glow {
+    display: inline-block;
+    animation: breathe-glow 3s ease-in-out infinite;
+  }
+
+  @keyframes breathe-glow {
+    0%, 100% {
+      text-shadow: 0 0 15px rgba(139, 92, 246, 0.7),
+                   0 0 25px rgba(139, 92, 246, 0.4),
+                   0 0 35px rgba(139, 92, 246, 0.2);
+      opacity: 1;
+    }
+    50% {
+      text-shadow: 0 0 25px rgba(139, 92, 246, 0.9),
+                   0 0 40px rgba(139, 92, 246, 0.6),
+                   0 0 55px rgba(139, 92, 246, 0.4),
+                   0 0 70px rgba(139, 92, 246, 0.2);
+      opacity: 1;
+    }
+  }
+}
+
+/* ========================================
+   CASH NOW DASHBOARD - ISOLATED DESIGN SYSTEM
+   ======================================== */
+
+.cashnow-dashboard {
+  /* Cash Now Brand Colors */
+  --cn-green: 77 49% 49%; /* #98bb40 */
+  --cn-green-light: 77 49% 65%;
+  --cn-green-dark: 77 49% 38%;
+  --cn-dark: 0 5% 13%;
+  --cn-gray-50: 210 17% 97%;
+  --cn-gray-100: 214 32% 96%;
+  --cn-gray-200: 220 13% 91%;
+  --cn-gray-300: 216 12% 84%;
+  --cn-gray-400: 218 11% 65%;
+  --cn-gray-500: 220 9% 46%;
+  --cn-gray-600: 215 14% 34%;
+  --cn-gray-700: 217 19% 27%;
+  --cn-gray-800: 215 28% 17%;
+  
+  /* Gradients */
+  --cn-gradient-card: linear-gradient(135deg, hsl(0 0% 100%) 0%, hsl(214 32% 98%) 100%);
+  --cn-gradient-green: linear-gradient(135deg, hsl(var(--cn-green) / 0.08) 0%, hsl(var(--cn-green) / 0.15) 100%);
+  --cn-gradient-dark: linear-gradient(180deg, hsl(var(--cn-dark)) 0%, hsl(0 5% 10%) 100%);
+  --cn-gradient-header: linear-gradient(180deg, hsl(0 0% 100%) 0%, hsl(210 17% 98%) 100%);
+  --cn-gradient-mesh: radial-gradient(circle at 20% 50%, rgba(152, 187, 64, 0.08) 0%, transparent 50%),
+                      radial-gradient(circle at 80% 80%, rgba(255, 193, 7, 0.06) 0%, transparent 50%);
+  
+  /* Shadows */
+  --cn-shadow-sm: 0 1px 3px hsl(0 0% 0% / 0.08);
+  --cn-shadow-md: 0 4px 12px hsl(0 0% 0% / 0.1);
+  --cn-shadow-lg: 0 10px 24px hsl(0 0% 0% / 0.12);
+  --cn-shadow-green: 0 4px 20px hsl(var(--cn-green) / 0.25);
+  --cn-shadow-card: 0 2px 8px rgba(0, 0, 0, 0.04), 0 8px 24px rgba(152, 187, 64, 0.08);
+  --cn-shadow-elevated: 0 16px 48px rgba(0, 0, 0, 0.12), 0 4px 16px rgba(152, 187, 64, 0.16);
+  --cn-shadow-glow: 0 0 32px rgba(152, 187, 64, 0.2);
+  --cn-shadow-inner: inset 0 2px 4px rgba(0, 0, 0, 0.02);
+}
+
+/* Cash Now Animations */
+@keyframes cn-pulse-glow {
+  0%, 100% { 
+    box-shadow: 0 0 0 0 hsl(var(--cn-green) / 0.4);
+    transform: scale(1);
+  }
+  50% { 
+    box-shadow: 0 0 20px 8px hsl(var(--cn-green) / 0.1);
+    transform: scale(1.02);
+  }
+}
+
+@keyframes cn-slide-up {
+  from { 
+    opacity: 0; 
+    transform: translateY(20px); 
+  }
+  to { 
+    opacity: 1; 
+    transform: translateY(0); 
+  }
+}
+
+@keyframes cn-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes cn-scale-in {
+  from { 
+    opacity: 0; 
+    transform: scale(0.95); 
+  }
+  to { 
+    opacity: 1; 
+    transform: scale(1); 
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    transform: translateX(-100%) translateY(-100%) rotate(30deg);
+  }
+  100% {
+    transform: translateX(100%) translateY(100%) rotate(30deg);
+  }
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes gradient-shift {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+@keyframes icon-pulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+}
+
+.cn-animate-slide-up {
+  animation: cn-slide-up 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.cn-animate-fade-in {
+  animation: cn-fade-in 0.3s ease-out;
+}
+
+.cn-animate-scale-in {
+  animation: cn-scale-in 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.cn-pulse-glow {
+  animation: cn-pulse-glow 3s ease-in-out infinite;
+}
+
+/* New utility classes */
+.cn-glass-card {
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+}
+
+.cn-gradient-text {
+  background: linear-gradient(135deg, #98bb40 0%, #7a9633 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  background-size: 200% 200%;
+}
+
+.cn-shimmer {
+  position: relative;
+  overflow: hidden;
+}
+
+.cn-shimmer::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: linear-gradient(
+    to bottom right,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.1) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  transform: translateX(-100%) translateY(-100%) rotate(30deg);
+}
+
+.cn-shimmer:hover::after {
+  animation: shimmer 1.5s ease-in-out;
+}
+
+.cn-tilt-hover {
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.cn-tilt-hover:hover {
+  transform: perspective(1000px) rotateX(2deg) rotateY(-2deg) scale(1.02);
+}
+
+/* Anchor Link Highlight Animation */
+@keyframes anchor-highlight {
+  0% {
+    box-shadow: 0 0 0 0 rgba(255, 107, 26, 0.7);
+    background-color: rgba(255, 107, 26, 0.05);
+  }
+  50% {
+    box-shadow: 0 0 20px 5px rgba(255, 107, 26, 0.4);
+    background-color: rgba(255, 107, 26, 0.08);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(255, 107, 26, 0);
+    background-color: transparent;
+  }
+}
+
+.anchor-highlight {
+  animation: anchor-highlight 3s ease-out;
+  border-radius: 8px;
+  transition: all 0.3s ease;
+}
